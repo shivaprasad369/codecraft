@@ -2,6 +2,12 @@ export type Service = {
   title: string;
   description: string;
   eyebrow: string;
+  slug: string;
+  image: string;
+  accent: string;
+  deliverables: string[];
+  stack: string[];
+  outcomes: string[];
 };
 
 export type Project = {
@@ -40,44 +46,175 @@ export type Review = {
   avatar: string;
 };
 
+export type Capability = {
+  title: string;
+  description: string;
+  signal: string;
+};
+
 export const images = {
   hero: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85',
   studio: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85',
   code: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85',
   contact: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85',
   footer: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85',
+  automation: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=85',
+  marketing: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+  cloud: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85',
 };
 
 export const hero = {
-  eyebrow: 'Next.js websites for serious digital brands',
-  title: 'Clean company websites with sharp portfolio storytelling.',
+  eyebrow: 'App, web, cloud, marketing, and AI automation',
+  title: 'Codecrafter.js builds modern digital systems that work harder.',
   description:
-    'Codecrafter.js designs and builds responsive, SEO-ready websites for companies that need to look credible, move smoothly, and turn project work into trust.',
+    'We design and develop websites, apps, digital growth engines, cloud operations, Claude/OpenAI assistants, and AI workflows that remove repetitive work from your team.',
   cta: 'Start a project',
 };
 
 export const services: Service[] = [
   {
-    title: 'Company website design',
-    description: 'Modern visual systems, conversion-focused sections, and responsive layouts built around your offer.',
+    title: 'Web development',
+    description: 'High-performance company sites, landing pages, dashboards, blogs, and SEO-ready web platforms built with modern stacks.',
     eyebrow: '01',
+    slug: 'web-development',
+    image: images.code,
+    accent: 'Interface systems',
+    deliverables: ['Company websites', 'Landing pages', 'Dashboards', 'SEO blog systems'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Analytics'],
+    outcomes: ['Fast launch pages', 'Clear conversion paths', 'Search-ready architecture'],
   },
   {
-    title: 'Project showcase systems',
-    description: 'Case-study cards, project metrics, and gallery sections that make your work easy to scan and remember.',
+    title: 'App development',
+    description: 'Mobile and web apps with product strategy, clean UX, scalable architecture, and launch-ready user flows.',
     eyebrow: '02',
+    slug: 'app-development',
+    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=85',
+    accent: 'Product builds',
+    deliverables: ['MVP planning', 'Mobile app UI', 'Web app flows', 'Admin panels'],
+    stack: ['React', 'React Native', 'Node.js', 'APIs', 'Cloud'],
+    outcomes: ['Shippable MVPs', 'Cleaner user journeys', 'Scalable app foundations'],
   },
   {
-    title: 'SEO-ready content structure',
-    description: 'Metadata, semantic pages, blog architecture, and fast Next.js delivery for long-term discoverability.',
+    title: 'Digital marketing',
+    description: 'SEO, conversion pages, content systems, campaign funnels, analytics, and growth assets that turn traffic into leads.',
     eyebrow: '03',
+    slug: 'digital-marketing',
+    image: images.marketing,
+    accent: 'Growth engine',
+    deliverables: ['SEO plans', 'Campaign pages', 'Content systems', 'Analytics dashboards'],
+    stack: ['SEO', 'GA4', 'Search Console', 'CRM', 'A/B testing'],
+    outcomes: ['Better qualified leads', 'Measurable campaigns', 'Reusable content engine'],
   },
   {
-    title: 'Motion and interaction',
-    description: 'Subtle scroll reveals, hover states, and polished micro-interactions that feel premium without slowing the site.',
+    title: 'Cloud management',
+    description: 'Cloud setup, hosting, deployment pipelines, monitoring, backups, and operational support for reliable digital products.',
     eyebrow: '04',
+    slug: 'cloud-management',
+    image: images.cloud,
+    accent: 'Managed operations',
+    deliverables: ['Cloud setup', 'Monitoring', 'Backups', 'Performance tuning'],
+    stack: ['Vercel', 'AWS', 'Docker', 'CI/CD', 'Logging'],
+    outcomes: ['Stable deployments', 'Faster recovery', 'Clear operational visibility'],
+  },
+  {
+    title: 'AI automation',
+    description: 'Automated workflows for CRM, support, reporting, lead handling, content operations, and repetitive internal tasks.',
+    eyebrow: '05',
+    slug: 'ai-automation',
+    image: images.automation,
+    accent: 'Workflow leverage',
+    deliverables: ['Lead routing', 'Support flows', 'Report generation', 'Content operations'],
+    stack: ['OpenAI', 'Claude', 'n8n', 'Zapier', 'CRM APIs'],
+    outcomes: ['Less manual work', 'Faster response time', 'Consistent handoffs'],
+  },
+  {
+    title: 'AI workflow assistants',
+    description: 'Claude and OpenAI assistants for teams: research, support, document handling, internal knowledge, and task execution.',
+    eyebrow: '06',
+    slug: 'ai-workflow-assistants',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85',
+    accent: 'AI assistance',
+    deliverables: ['Claude assistants', 'OpenAI assistants', 'Knowledge workflows', 'Task agents'],
+    stack: ['Claude', 'OpenAI', 'Vector search', 'APIs', 'Internal tools'],
+    outcomes: ['Faster research', 'Cleaner support replies', 'Reusable team knowledge'],
+  },
+  {
+    title: 'Custom development',
+    description: 'Full-stack engineering for SaaS, internal tools, APIs, integrations, admin panels, and business-specific software.',
+    eyebrow: '07',
+    slug: 'custom-development',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    accent: 'Full-stack systems',
+    deliverables: ['APIs', 'Internal tools', 'Integrations', 'Admin dashboards'],
+    stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'REST', 'GraphQL'],
+    outcomes: ['Custom workflows', 'Reliable integrations', 'Business-specific software'],
+  },
+  {
+    title: 'Python development',
+    description: 'Python backends, scripts, data pipelines, automation jobs, AI services, and internal tools built for real business operations.',
+    eyebrow: '08',
+    slug: 'python-development',
+    image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=85',
+    accent: 'Automation code',
+    deliverables: ['Python APIs', 'Data pipelines', 'Automation scripts', 'AI service backends'],
+    stack: ['Python', 'FastAPI', 'Pandas', 'PostgreSQL', 'Celery'],
+    outcomes: ['Cleaner operations', 'Reliable data flows', 'Production AI services'],
+  },
+  {
+    title: 'RAG systems',
+    description: 'Retrieval-augmented generation systems that connect company knowledge to AI assistants with search, citations, and controlled answers.',
+    eyebrow: '09',
+    slug: 'rag-systems',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85',
+    accent: 'Knowledge intelligence',
+    deliverables: ['Document ingestion', 'Vector search', 'Answer workflows', 'Admin review tools'],
+    stack: ['OpenAI', 'Claude', 'Embeddings', 'Vector DB', 'PostgreSQL'],
+    outcomes: ['Trusted AI answers', 'Searchable company knowledge', 'Reduced support load'],
+  },
+  {
+    title: 'Deployment',
+    description: 'Production deployment, CI/CD, environment setup, domain configuration, monitoring, and release workflows for modern apps.',
+    eyebrow: '10',
+    slug: 'deployment',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    accent: 'Launch operations',
+    deliverables: ['Production releases', 'CI/CD pipelines', 'Domain setup', 'Monitoring'],
+    stack: ['Vercel', 'Docker', 'GitHub Actions', 'AWS', 'Cloudflare'],
+    outcomes: ['Confident launches', 'Repeatable releases', 'Fewer production surprises'],
   },
 ];
+
+export const capabilities: Capability[] = [
+  {
+    title: 'Build the product',
+    description: 'Websites, apps, SaaS interfaces, portals, dashboards, and custom platforms.',
+    signal: 'Design + code',
+  },
+  {
+    title: 'Grow the audience',
+    description: 'SEO pages, campaign funnels, content engines, analytics, and lead generation.',
+    signal: 'Marketing engine',
+  },
+  {
+    title: 'Automate the work',
+    description: 'AI assistants, Claude/OpenAI workflows, CRM automation, support flows, and reporting systems.',
+    signal: 'AI operations',
+  },
+  {
+    title: 'Run the stack',
+    description: 'Cloud hosting, deployment, monitoring, maintenance, integrations, and security-minded operations.',
+    signal: 'Cloud control',
+  },
+];
+
+export const workflowSteps = [
+  'Capture leads from website, ads, forms, chat, and email.',
+  'Route requests into CRM, Slack, Notion, Sheets, or your internal tools.',
+  'Use Claude/OpenAI assistants to summarize, qualify, draft, and recommend next actions.',
+  'Send clean outputs to your team with alerts, dashboards, and follow-up automations.',
+];
+
+export const stackItems = ['Next.js', 'React', 'Node.js', 'Cloud', 'OpenAI', 'Claude', 'CRM', 'SEO', 'Analytics', 'Automation'];
 
 export const projects: Project[] = [
   {
@@ -183,8 +320,8 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    title: 'Next.js SEO basics every company site needs',
-    excerpt: 'The essentials: metadata, semantic sections, fast rendering, internal links, and blog pages that support search intent.',
+    title: 'SEO basics every modern digital system needs',
+    excerpt: 'The essentials: metadata, semantic sections, fast rendering, internal links, content strategy, and analytics feedback loops.',
     category: 'SEO',
     date: 'April 2026',
     slug: 'nextjs-seo-basics',
@@ -241,8 +378,8 @@ export const reviews: Review[] = [
 ];
 
 export const process = [
-  'Clarify the offer, pages, SEO keywords, and project showcase priorities.',
-  'Design a clean purple visual direction with responsive layouts and motion states.',
-  'Build in Next.js with reusable sections, metadata, and performance-focused CSS.',
-  'Review the site across devices, refine content, and prepare it for launch.',
+  'Map the business goal, users, services, automations, cloud needs, and launch priority.',
+  'Design a modern visual system with project showcases, service flows, and conversion paths.',
+  'Build the app, website, automations, integrations, and cloud setup in focused delivery cycles.',
+  'Launch, measure, refine, and keep the system improving with support and optimization.',
 ];

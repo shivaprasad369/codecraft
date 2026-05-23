@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       name,
       email,
       company: payload.company?.trim() || 'Not provided',
-      projectType: payload.projectType || 'Company website',
+      projectType: payload.projectType || 'AI automation',
       message,
     },
   };

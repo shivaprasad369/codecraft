@@ -5,22 +5,22 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Codecrafter.js | Clean Next.js Company Websites',
+  title: 'Codecrafter.js | App, Web, Cloud, Marketing & AI Automation',
   description:
-    'Codecrafter.js builds clean, responsive Next.js company websites with smooth animation, portfolio showcases, SEO-ready pages, and blog architecture.',
+    'Codecrafter.js builds modern apps, websites, digital marketing systems, cloud operations, Claude/OpenAI assistants, and AI automation workflows.',
   metadataBase: new URL('https://codecrafter.js'),
   openGraph: {
-    title: 'Codecrafter.js | Clean Next.js Company Websites',
+    title: 'Codecrafter.js | App, Web, Cloud, Marketing & AI Automation',
     description:
-      'Responsive purple-branded company websites with project showcases, blog content, smooth animation, and SEO foundations.',
+      'Modern app development, web development, digital marketing, cloud management, Claude/OpenAI workflows, and AI automation systems.',
     type: 'website',
     url: 'https://codecrafter.js',
     siteName: 'Codecrafter.js',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Codecrafter.js | Clean Next.js Company Websites',
-    description: 'Portfolio-rich responsive websites in Next.js with polished animation and SEO-first design.',
+    title: 'Codecrafter.js | App, Web, Cloud, Marketing & AI Automation',
+    description: 'Modern digital systems for product, growth, cloud, and AI-powered workflows.',
   },
 };
 
@@ -31,7 +31,7 @@ const siteSchema = {
   url: 'https://codecrafter.js',
   email: 'hello@codecrafter.js',
   description:
-    'Modern web development company crafting portfolio-first Next.js websites with premium animation and SEO-driven content.',
+    'Modern technology company building apps, websites, digital marketing systems, cloud operations, and AI automation workflows.',
   contactPoint: {
     '@type': 'ContactPoint',
     email: 'hello@codecrafter.js',
@@ -41,7 +41,7 @@ const siteSchema = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Navbar />
         {children}

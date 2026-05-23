@@ -145,6 +145,24 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
         </div>
       </section>
 
+      <section className="container section section--topless">
+        <div className="project-build-map">
+          <div className="project-build-map__copy">
+            <p className="eyebrow">Build anatomy</p>
+            <h2>Strategy, interface, automation, and deployment treated as one system.</h2>
+          </div>
+          <div className="build-map-grid">
+            {['Discovery', 'UX system', 'Automation layer', 'Cloud launch'].map((item, index) => (
+              <div key={item}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{item}</strong>
+                <p>{project.sections[index] || project.result}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="container final-cta">
         <div>
           <p className="eyebrow">Need this style?</p>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { images, projects } from '../lib/content';
+import { images, projects, services } from '../lib/content';
 
 export function Footer() {
   return (
@@ -15,9 +15,9 @@ export function Footer() {
       <div className="container footer-showcase">
         <div className="footer-showcase__copy">
           <p className="eyebrow">Codecrafter.js</p>
-          <h2>Bring a stronger visual system to every project page.</h2>
+          <h2>Build the product, automate the workflow, and grow the channel.</h2>
           <p>
-            The best company website does not hide the work. It turns project images, proof, and interactions into the main story.
+            We connect app development, web, cloud, marketing, and AI assistance into practical systems your team can use every day.
           </p>
           <div className="button-row">
             <Link href="/portfolio" className="btn btn--primary">
@@ -43,21 +43,30 @@ export function Footer() {
         <div>
           <p className="footer__heading">Navigate</p>
           <Link href="/about">About</Link>
+          <Link href="/services">Services</Link>
           <Link href="/portfolio">Portfolio</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <div>
+          <p className="footer__heading">Services</p>
+          {services.slice(4, 10).map((service) => (
+            <Link key={service.slug} href={`/services/${service.slug}`}>
+              {service.title}
+            </Link>
+          ))}
+        </div>
+        <div>
           <p className="footer__heading">Contact</p>
           <a href="mailto:hello@codecrafter.js">hello@codecrafter.js</a>
-          <span>Next.js websites</span>
-          <span>Portfolio systems</span>
-          <span>SEO-ready blogs</span>
+          <span>App and web development</span>
+          <span>Cloud management</span>
+          <span>AI automation workflows</span>
         </div>
       </div>
       <div className="container footer__bottom">
-        <p>(c) 2026 Codecrafter.js. Clean purple websites, smooth motion, and project-first storytelling.</p>
-        <span>Built with Next.js</span>
+        <p>(c) 2026 Codecrafter.js. App, web, cloud, marketing, and AI automation systems.</p>
+        <span>Built with Next.js + Tailwind</span>
       </div>
     </footer>
   );

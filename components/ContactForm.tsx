@@ -58,16 +58,19 @@ export function ContactForm() {
       </label>
       <label>
         <span>Project type</span>
-        <select name="projectType" defaultValue="Company website">
-          <option>Company website</option>
-          <option>Portfolio website</option>
-          <option>Website redesign</option>
-          <option>Blog and SEO setup</option>
+        <select name="projectType" defaultValue="AI automation">
+          <option>AI automation</option>
+          <option>AI workflow assistant</option>
+          <option>App development</option>
+          <option>Web development</option>
+          <option>Digital marketing</option>
+          <option>Cloud management</option>
+          <option>Custom software development</option>
         </select>
       </label>
       <label>
         <span>Message</span>
-        <textarea name="message" rows={6} placeholder="Tell us about the pages, style, portfolio, and timeline." required />
+        <textarea name="message" rows={6} placeholder="Tell us about the goal, current tools, workflow, timeline, and what should be automated or built." required />
       </label>
       <button className="btn btn--primary" type="submit" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending...' : 'Send project request'}

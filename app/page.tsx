@@ -2,50 +2,69 @@ import Link from 'next/link';
 import { BlogCard } from '../components/BlogCard';
 import { ProjectCard } from '../components/ProjectCard';
 import { ServiceCard } from '../components/ServiceCard';
-import { blogPosts, clients, hero, images, process, projects, reviews, services } from '../lib/content';
+import {
+  blogPosts,
+  capabilities,
+  clients,
+  hero,
+  images,
+  process,
+  projects,
+  reviews,
+  services,
+  stackItems,
+  workflowSteps,
+} from '../lib/content';
 
 export const metadata = {
-  title: 'Codecrafter.js | Clean Next.js Company Websites',
+  title: 'Codecrafter.js | App, Web, Cloud, Marketing & AI Automation',
   description:
-    'Codecrafter.js creates responsive, SEO-ready Next.js company websites with smooth animation, purple branding, blogs, and portfolio-first project showcases.',
+    'Codecrafter.js builds modern websites, apps, digital marketing systems, cloud operations, Claude/OpenAI assistants, and AI automation workflows.',
 };
 
 export default function HomePage() {
   return (
     <main>
-      <section className="hero-shell">
-        <div className="container hero">
-          <div className="hero__copy reveal">
+      <section className="creative-hero">
+        <img className="creative-hero__bg" src={images.hero} alt="Creative technology studio workspace" />
+        <div className="creative-hero__shade" />
+        <div className="container creative-hero__content">
+          <div className="creative-hero__main reveal">
             <p className="eyebrow">{hero.eyebrow}</p>
-            <h1>{hero.title}</h1>
-            <p className="hero__text">{hero.description}</p>
+            <h1>
+              <span>Codecrafter.js</span>
+              Modern digital systems for teams that want leverage.
+            </h1>
+            <p>{hero.description}</p>
             <div className="button-row">
               <Link href="/contact" className="btn btn--primary">
                 {hero.cta}
               </Link>
               <Link href="/portfolio" className="btn btn--ghost">
-                View projects
+                View project systems
               </Link>
             </div>
           </div>
-          <div className="hero-showcase reveal reveal--delay">
-            <div className="image-stack">
-              <img className="image-stack__main" src={images.hero} alt="Modern studio workspace with desks and laptops" />
-              <img className="image-stack__float image-stack__float--one" src={images.code} alt="Laptop showing code editor" />
-              <img className="image-stack__float image-stack__float--two" src={images.studio} alt="Team collaborating around a table" />
-              <div className="image-stack__caption">
-                <span>Visual-first websites</span>
-                <strong>Less empty text. More proof, previews, and atmosphere.</strong>
+          <div className="hero-system reveal reveal--delay">
+            <div className="hero-system__screen">
+              <img src={images.automation} alt="Automation code interface" />
+              <div>
+                <span>Live system map</span>
+                <strong>Lead to action in 4 connected moves</strong>
               </div>
             </div>
-            <div className="floating-stat floating-stat--one">
-              <strong>SEO</strong>
-              <span>Metadata + semantic structure</span>
+            <div className="hero-system__nodes">
+              {services.slice(0, 6).map((service) => (
+                <span key={service.title}>{service.title}</span>
+              ))}
             </div>
-            <div className="floating-stat floating-stat--two">
-              <strong>Motion</strong>
-              <span>Smooth, restrained animation</span>
-            </div>
+          </div>
+        </div>
+        <div className="creative-hero__ticker" aria-label="Technology stack">
+          <div>
+            {stackItems.concat(stackItems).map((item, index) => (
+              <span key={`${item}-${index}`}>{item}</span>
+            ))}
           </div>
         </div>
       </section>
@@ -59,16 +78,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section command-section">
+        <div className="container command-grid">
+          <div className="command-visual">
+            <img src={images.automation} alt="Developer automation workspace with code" loading="lazy" />
+            <div className="command-console" aria-label="Service command center">
+              <div>
+                <span>01</span>
+                <strong>Lead captured</strong>
+              </div>
+              <div>
+                <span>02</span>
+                <strong>AI qualifies request</strong>
+              </div>
+              <div>
+                <span>03</span>
+                <strong>CRM + cloud task created</strong>
+              </div>
+              <div>
+                <span>04</span>
+                <strong>Team gets next action</strong>
+              </div>
+            </div>
+          </div>
+          <div className="command-copy">
+            <p className="eyebrow">What we actually build</p>
+            <h2>A connected digital operating system for your business.</h2>
+            <p>
+              Your website should not sit alone. We connect apps, marketing, cloud systems, and AI assistants so your team can capture demand, automate follow-up, and ship faster.
+            </p>
+            <div className="capability-grid">
+              {capabilities.map((capability) => (
+                <article key={capability.title} className="capability-card">
+                  <span>{capability.signal}</span>
+                  <h3>{capability.title}</h3>
+                  <p>{capability.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="container section">
         <div className="image-band image-band--services">
           <img src={images.studio} alt="Creative team planning a website project" loading="lazy" />
-          <img src={images.code} alt="Developer workspace with code on laptop" loading="lazy" />
+          <img src={images.cloud} alt="Cloud and network technology visual" loading="lazy" />
         </div>
         <div className="section-heading">
           <p className="eyebrow">Services</p>
-          <h2>Everything your company site needs to feel credible.</h2>
+          <h2>One team for product, growth, cloud, and AI execution.</h2>
           <p>
-            The design direction is clean and professional, with purple used as a premium accent instead of visual noise.
+            Inspired by modern AI automation and development studios, the service structure is built around outcomes: launch, grow, automate, and operate.
           </p>
         </div>
         <div className="services-grid">
@@ -78,15 +139,40 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="container section section--topless">
+        <div className="workflow-panel">
+          <div className="workflow-copy">
+            <p className="eyebrow">AI in workflow</p>
+            <h2>Assistants that work inside your real process.</h2>
+            <p>
+              We build AI assistance around your existing tools: intake, research, response drafting, document summaries, reporting, routing, and task handoff.
+            </p>
+          </div>
+          <div className="workflow-steps">
+            {workflowSteps.map((step, index) => (
+              <div key={step} className="workflow-step">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <p>{step}</p>
+              </div>
+            ))}
+          </div>
+          <div className="stack-ribbon" aria-label="Technology stack">
+            {stackItems.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section--ink">
         <div className="container">
           <div className="section-heading section-heading--split">
             <div>
               <p className="eyebrow">Portfolio</p>
-              <h2>Project showcases built to sell the quality of the work.</h2>
+              <h2>Project systems that feel like product launches.</h2>
             </div>
             <p>
-              Since there are no real portfolio items yet, these polished concept projects create a professional starting point and can be replaced with live work later.
+              Visual case studies for apps, websites, automation flows, cloud systems, and digital growth work. Each concept is structured to become a full client story.
             </p>
           </div>
           <div className="project-grid project-grid--featured">
@@ -166,7 +252,7 @@ export default function HomePage() {
       <section className="container final-cta">
         <div>
           <p className="eyebrow">Ready when you are</p>
-          <h2>Build a company website that looks sharp before you have a full portfolio.</h2>
+          <h2>Build the digital system your company should be known for.</h2>
         </div>
         <a href="mailto:hello@codecrafter.js" className="btn btn--primary">
           Email hello@codecrafter.js

@@ -1,4 +1,5 @@
 import type { Service } from '../lib/content';
+import Link from 'next/link';
 
 export function ServiceCard({ service }: { service: Service }) {
   const titleId = `${service.title.toLowerCase().replace(/\W+/g, '-')}-title`;
@@ -11,6 +12,9 @@ export function ServiceCard({ service }: { service: Service }) {
           {service.title}
         </h3>
         <p className="card-description">{service.description}</p>
+        <Link className="card-link" href={`/services/${service.slug}`}>
+          Explore service
+        </Link>
       </div>
     </article>
   );

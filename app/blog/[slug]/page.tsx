@@ -47,10 +47,20 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
           <p>{post.excerpt}</p>
           <img src={post.image} alt="" />
         </header>
-        <div className="article__body">
-          {post.content.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="article-layout">
+          <aside className="article-rail">
+            <span>{post.category}</span>
+            <strong>{post.readTime}</strong>
+            <Link href="/contact">Plan this system</Link>
+          </aside>
+          <div className="article__body">
+            {post.content.map((paragraph, index) => (
+              <section key={paragraph} className="article-block">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <p>{paragraph}</p>
+              </section>
+            ))}
+          </div>
         </div>
       </article>
 

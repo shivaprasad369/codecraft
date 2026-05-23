@@ -4,7 +4,7 @@ import { blogPosts, images } from '../../lib/content';
 export const metadata = {
   title: 'Blog | Codecrafter.js',
   description:
-    'Read Codecrafter.js articles about portfolio structure, Next.js SEO, motion design, and modern company website strategy.',
+    'Read Codecrafter.js articles about AI automation, cloud systems, app development, digital marketing, SEO, and modern workflows.',
 };
 
 export default function BlogPage() {
@@ -12,9 +12,9 @@ export default function BlogPage() {
     <main>
       <section className="container page-hero">
         <p className="eyebrow">Blog</p>
-        <h1>Practical writing for better company websites.</h1>
+        <h1>Practical writing for modern digital systems.</h1>
         <p>
-          Articles are structured as SEO-friendly previews now, ready to expand into full posts as the brand grows.
+          Articles are structured as SEO-friendly previews for product, growth, cloud, and AI workflow topics.
         </p>
         <div className="page-image-row">
           <img src={images.studio} alt="Team planning content strategy" />

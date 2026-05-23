@@ -4,7 +4,7 @@ import { images, process, services } from '../../lib/content';
 export const metadata = {
   title: 'About | Codecrafter.js',
   description:
-    'Learn how Codecrafter.js creates modern Next.js company websites with clean purple branding, responsive layouts, portfolio showcases, and SEO foundations.',
+    'Learn how Codecrafter.js builds apps, websites, cloud systems, digital marketing funnels, Claude/OpenAI assistants, and AI automation workflows.',
 };
 
 export default function AboutPage() {
@@ -12,9 +12,9 @@ export default function AboutPage() {
     <main>
       <section className="container page-hero">
         <p className="eyebrow">About</p>
-        <h1>Codecrafter.js builds calm, premium websites for companies that need credibility fast.</h1>
+        <h1>Codecrafter.js builds digital systems for companies that want to move faster.</h1>
         <p>
-          The focus is simple: clear positioning, strong project presentation, smooth interaction, and technical foundations that search engines can understand.
+          We combine product design, development, cloud management, digital marketing, and AI automation so your website, app, and operations work together.
         </p>
         <div className="page-image-row">
           <img src={images.footer} alt="Collaborative web development workspace" />
@@ -24,12 +24,12 @@ export default function AboutPage() {
       <section className="container section section--topless">
         <div className="about-grid">
           <div className="about-copy">
-            <h2>Design that gets out of the way and lets the company look capable.</h2>
+            <h2>Modern execution across product, growth, cloud, and automation.</h2>
             <p>
-              Every page is planned around what a visitor needs to decide: what you do, why it is credible, what work you can show, and how to contact you.
+              Every engagement starts with the business workflow: what customers need, what your team repeats every day, what should be automated, and what digital product needs to exist.
             </p>
             <p>
-              Purple gives the brand a distinct technology feel, while the layout stays clean enough for professional clients, investors, and partners.
+              The output can be a high-converting website, a custom app, an AI assistant, a cloud deployment, or a connected growth system.
             </p>
             <Link href="/contact" className="btn btn--primary">
               Start a project
